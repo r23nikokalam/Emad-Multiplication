@@ -87,26 +87,27 @@ function makeQuestion(){
  let level=stat.attempts<6?1:(rate<.65?1:(stat.attempts<16?2:(rate<.78?2:(stat.attempts<30?3:4))));
  let kind=Math.random(),sides=[3,4,5,6,7,8,10],n=sides[Math.floor(Math.random()*sides.length)];
  let shapeNames={3:'مثلث',4:'چهارضلعی',5:'پنج‌ضلعی',6:'شش‌ضلعی',7:'هفت‌ضلعی',8:'هشت‌ضلعی',10:'ده‌ضلعی'};
- if(level===1 || kind<.28){
+ if(level===1){
    correct=shapeNames[n];prompt='<div>به تعداد ضلع‌ها دقت کن. نام این چندضلعی چیست؟</div>'+polygonSvg(n);customPool=Object.values(shapeNames);
- }else if(level===2 && kind<.62){
-   let ask=Math.random()<.5?'ضلع':'رأس';correct=String(n);prompt='<div>'+polygonSvg(n)+'</div><div>این شکل چند '+ask+' دارد؟</div>';
-   customPool=Array.from(new Set([n,n+1,n-1,n===3?5:3].map(String)));
- }else if((level>=2 && kind<.82) || level===2){
-   let type=Math.floor(Math.random()*3),shape;
-   if(type===0)shape='<svg viewBox="0 0 260 180" style="width:100%;max-width:280px;display:block;margin:auto"><rect x="48" y="35" width="164" height="104" fill="#dff8ef" stroke="#168564" stroke-width="5"/><path d="M48 35 L212 139 M212 35 L48 139" stroke="#63d8b8" stroke-width="2" stroke-dasharray="5 5"/></svg>';
-   else if(type===1)shape='<svg viewBox="0 0 260 180" style="width:100%;max-width:280px;display:block;margin:auto"><polygon points="130,22 220,145 40,145" fill="#ffe5ec" stroke="#d34c7c" stroke-width="5"/><path d="M130 22 V145" stroke="#d34c7c" stroke-dasharray="5 5"/></svg>';
-   else shape='<svg viewBox="0 0 260 180" style="width:100%;max-width:280px;display:block;margin:auto"><polygon points="130,18 225,90 130,162 35,90" fill="#e8e2ff" stroke="#7058df" stroke-width="5"/></svg>';
-   correct=type===1?'۳':'۴';prompt='<div>این شکل چند ضلع دارد؟</div>'+shape;customPool=['۳','۴','۵','۶'];
- }else if(level>=3 && kind<.48){
+ }else if(level===2){
+   let ask=Math.random()<.5?'ضلع':'رأس';correct=n;prompt='<div>'+polygonSvg(n)+'</div><div>این شکل چند '+ask+' دارد؟</div>';
+ }else if(level===3 && kind<.35){
+   let square=Math.random()<.5;correct=square?4:2;
+   let shape=square?'<rect x="65" y="25" width="130" height="130" fill="#e8e2ff" stroke="#7058df" stroke-width="5"/>':'<rect x="35" y="45" width="190" height="100" fill="#dff8ef" stroke="#168564" stroke-width="5"/>';
+   prompt='<div>خط‌های تقارن این شکل را بشمار.</div><svg viewBox="0 0 260 180" style="width:100%;max-width:280px;display:block;margin:8px auto">'+shape+(square?'<path d="M130 18 V162 M58 90 H202 M78 38 L182 142 M182 38 L78 142" stroke="#f05c8d" stroke-width="2" stroke-dasharray="6 5"/>':'<path d="M130 35 V155 M25 95 H235" stroke="#f05c8d" stroke-width="2" stroke-dasharray="6 5"/>')+'</svg>';
+ }else if(level===3){
    let a=3+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*6),isSquare=Math.random()<.35;if(isSquare)b=a;
-   correct=String(isSquare?4*a:2*(a+b));prompt='<div>محیط '+(isSquare?'مربع':'مستطیل')+' چند واحد است؟</div><svg viewBox="0 0 300 190" style="width:100%;max-width:310px;display:block;margin:8px auto"><rect x="55" y="35" width="'+(a*16)+'" height="'+(b*16)+'" fill="#dff8ef" stroke="#168564" stroke-width="4"/><text x="'+(55+a*8)+'" y="25" text-anchor="middle" fill="#293052" font-size="15">'+fa(a)+' واحد</text><text x="'+(65+a*16)+'" y="'+(43+b*8)+'" fill="#293052" font-size="15">'+fa(b)+'</text></svg>';
- }else if(level>=3 && kind<.78){
-   let a=3+Math.floor(Math.random()*6),b=2+Math.floor(Math.random()*5);correct=String(a*b);
-   prompt='<div>مساحت مستطیل چند مربع واحد است؟</div><div style="font-size:14px;color:var(--muted)">طول '+fa(a)+' و عرض '+fa(b)+' واحد است.</div><svg viewBox="0 0 '+(a*25+12)+' '+(b*25+12)+'" style="width:100%;max-width:300px;display:block;margin:8px auto">'+Array.from({length:a*b},(_,i)=>'<rect x="'+(6+(i%a)*25)+'" y="'+(6+Math.floor(i/a)*25)+'" width="25" height="25" fill="#b9e8ff" stroke="#397bb8"/>').join('')+'</svg>';
+   correct=isSquare?4*a:2*(a+b);
+   prompt='<div>محیط '+(isSquare?'مربع':'مستطیل')+' چند واحد است؟</div><svg viewBox="0 0 300 190" style="width:100%;max-width:310px;display:block;margin:8px auto"><rect x="55" y="35" width="'+(a*16)+'" height="'+(b*16)+'" fill="#dff8ef" stroke="#168564" stroke-width="4"/><text x="'+(55+a*8)+'" y="25" text-anchor="middle" fill="#293052" font-size="15">'+fa(a)+' واحد</text><text x="'+(65+a*16)+'" y="'+(43+b*8)+'" fill="#293052" font-size="15">'+fa(b)+'</text></svg>';
+ }else if(level===4 && kind<.34){
+   let a=4+Math.floor(Math.random()*5),b=3+Math.floor(Math.random()*4),cut=1+Math.floor(Math.random()*Math.min(a-2,b-2));correct=a*b-cut*cut;
+   prompt='<div>یک مربع از گوشه مستطیل برداشته شده است. مساحت قسمت باقی‌مانده چند واحد مربع است؟</div><svg viewBox="0 0 260 205" style="width:100%;max-width:280px;display:block;margin:8px auto"><path d="M35 25 H'+(35+a*28)+' V'+(25+(b-cut)*28)+' H'+(35+(a-cut)*28)+' V'+(25+b*28)+' H35 Z" fill="#dff8ef" stroke="#168564" stroke-width="4"/></svg><div class="muted">طول مستطیل '+fa(a)+' و عرض آن '+fa(b)+' واحد است؛ ضلع مربع برداشته‌شده '+fa(cut)+' واحد است.</div>';
+ }else if(level===4 && kind<.67){
+   let a=3+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*6);correct=a*b;
+   prompt='<div>مساحت این مستطیل چند واحد مربع است؟</div><div class="muted">طول '+fa(a)+' و عرض '+fa(b)+' واحد است.</div><svg viewBox="0 0 '+(a*25+12)+' '+(b*25+12)+'" style="width:100%;max-width:300px;display:block;margin:8px auto">'+Array.from({length:a*b},(_,i)=>'<rect x="'+(6+(i%a)*25)+'" y="'+(6+Math.floor(i/a)*25)+'" width="25" height="25" fill="#b9e8ff" stroke="#397bb8"/>').join('')+'</svg>';
  }else{
-   let a=3+Math.floor(Math.random()*5),b=2+Math.floor(Math.random()*4),cut=1+Math.floor(Math.random()*Math.min(a-1,b-1));correct=String(a*b-cut*cut);
-   prompt='<div>از یک مستطیل، یک مربع کوچک برداشته شده است. مساحت قسمت باقی‌مانده چند واحد مربع است؟</div><svg viewBox="0 0 260 205" style="width:100%;max-width:280px;display:block;margin:8px auto"><path d="M35 25 H'+(35+a*32)+' V'+(25+b*32-cut*32)+' H'+(35+(a-cut)*32)+' V'+(25+b*32)+' H35 Z" fill="#dff8ef" stroke="#168564" stroke-width="4"/></svg>';
+   let a=3+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*6),isSquare=Math.random()<.3;if(isSquare)b=a;correct=isSquare?4*a:2*(a+b);
+   prompt='<div>چالش نهایی: محیط '+(isSquare?'مربع':'مستطیل')+' را پیدا کن.</div><svg viewBox="0 0 300 190" style="width:100%;max-width:310px;display:block;margin:8px auto"><rect x="55" y="35" width="'+(a*16)+'" height="'+(b*16)+'" fill="#ffe5ec" stroke="#d34c7c" stroke-width="4"/><text x="'+(55+a*8)+'" y="25" text-anchor="middle" fill="#293052" font-size="15">'+fa(a)+' واحد</text><text x="'+(65+a*16)+'" y="'+(43+b*8)+'" fill="#293052" font-size="15">'+fa(b)+'</text></svg><div class="muted">یادت باشد محیط یعنی اندازه دور تا دور شکل.</div>';
  }
 } else if(topic==='data'){let counts=[3+Math.floor(Math.random()*8),3+Math.floor(Math.random()*8),3+Math.floor(Math.random()*8)];let mx=Math.max(...counts);correct=['قرمز','آبی','سبز'][counts.indexOf(mx)];prompt='<div>نمودار تعداد کتاب‌ها را ببین. کدام قفسه کتاب بیشتری دارد؟</div>'+barsSvg(counts);}
  else if(topic==='time'){a=1+Math.floor(Math.random()*11);b=[0,15,30,45][Math.floor(Math.random()*4)];correct=String(a)+':'+String(b).padStart(2,'0');prompt='<div>عقربه‌های ساعت را بخوان. ساعت چند است؟</div>'+clockSvg(a%12,b);}
