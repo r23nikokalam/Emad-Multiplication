@@ -1,0 +1,17 @@
+{
+  "name": "emad-multiplication",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persian offline multiplication learning game for children",
+  "scripts": {
+    "build": "node -e \"console.log('Static app: www/index.html is ready for Capacitor')\"",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}
