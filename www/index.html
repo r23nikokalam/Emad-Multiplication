@@ -69,11 +69,11 @@ let questions=[],index=0,score=0,mode='practice',cfg=configs.practice,timeLeft=0
 function makeQuestion(){
  let a=1+Math.floor(Math.random()*10),b=1+Math.floor(Math.random()*10),correct,prompt;
  if(cfg.kind==='boss'||topic==='multiply'){a=cfg.kind==='boss'?bossTable:a;b=1+Math.floor(Math.random()*10);correct=a*b;prompt=fa(a)+' × '+fa(b)+' = ؟'}
- else if(topic==='addition'){a=100+Math.floor(Math.random()*700);b=10+Math.floor(Math.random()*190);correct=a+b;prompt=fa(a)+' + '+fa(b)+' = ؟'}
+ else if(topic==='addition'){a=100+Math.floor(Math.random()*700);b=10+Math.floor(Math.random()*Math.min(190,a-10));if(Math.random()<.5){correct=a+b;prompt=fa(a)+' + '+fa(b)+' = ؟'}else{correct=a-b;prompt=fa(a)+' − '+fa(b)+' = ؟'}}
  else if(topic==='subtraction'){a=200+Math.floor(Math.random()*700);b=10+Math.floor(Math.random()*Math.min(190,a-10));correct=a-b;prompt=fa(a)+' − '+fa(b)+' = ؟'}
  else if(topic==='division'){b=2+Math.floor(Math.random()*9);let q=2+Math.floor(Math.random()*12);a=b*q;correct=q;prompt=fa(a)+' ÷ '+fa(b)+' = ؟'}
  else if(topic==='fractions'){let den=[2,3,4,5,6,8][Math.floor(Math.random()*6)];let n=1+Math.floor(Math.random()*(den-1));let whole=den*(2+Math.floor(Math.random()*8));correct=whole*n/den;prompt=fa(n)+'/'+fa(den)+' از '+fa(whole)+' چند می‌شود؟'}
- else if(topic==='measurement'){a=2+Math.floor(Math.random()*12);b=2+Math.floor(Math.random()*10);correct=2*(a+b);prompt='محیط مستطیلی با طول '+fa(a)+' و عرض '+fa(b)+' چند واحد است؟'}
+ else if(topic==='measurement'){a=2+Math.floor(Math.random()*12);b=2+Math.floor(Math.random()*10);if(Math.random()<.5){correct=2*(a+b);prompt='محیط مستطیلی با طول '+fa(a)+' و عرض '+fa(b)+' چند واحد است؟'}else{correct=a*b;prompt='مساحت مستطیلی با طول '+fa(a)+' و عرض '+fa(b)+' چند مربع واحد است؟'}} else if(topic==='geometry'){a=3+Math.floor(Math.random()*5);correct=a;prompt='یک شکل '+fa(a)+' ضلعی چند گوشه دارد؟'} else if(topic==='data'){let counts=[3+Math.floor(Math.random()*8),3+Math.floor(Math.random()*8),3+Math.floor(Math.random()*8)];correct=Math.max(...counts);prompt='تعداد کتاب‌های سه قفسه: قرمز '+fa(counts[0])+'، آبی '+fa(counts[1])+'، سبز '+fa(counts[2])+' . بیشترین تعداد چندتاست؟'}
  else if(topic==='time'){a=1+Math.floor(Math.random()*10);b=1+Math.floor(Math.random()*5);correct=((a+b-1)%12)+1;prompt='اگر ساعت '+fa(a)+' باشد، '+fa(b)+' ساعت بعد چه ساعتی است؟'}
  else if(topic==='patterns'){a=2+Math.floor(Math.random()*8);b=1+Math.floor(Math.random()*5);correct=a+4*b;prompt='الگو را ادامه بده: '+[a,a+b,a+2*b,a+3*b].map(fa).join('، ')+'، ؟'}
  else if(topic==='memory'){let start=1+Math.floor(Math.random()*8),step=2+Math.floor(Math.random()*4);correct=start+3*step;prompt='به دنباله دقت کن: '+[start,start+step,start+2*step].map(fa).join('، ')+'، عدد بعدی چیست؟'}
